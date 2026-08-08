@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NIBE S325 Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>NIBE S325 Monitor</h1>
+        <div id="status-banner" class="banner">Loading...</div>
+    </header>
+
+    <main>
+        <section id="notifications">
+            <h2>Active notifications</h2>
+            <ul id="notifications-list"><li>Loading...</li></ul>
+        </section>
+
+        <section id="modes">
+            <h2>Modes</h2>
+            <div class="mode-control">
+                <span>Aid mode:</span>
+                <button data-mode-group="aid" data-value="off" {% if read_only_mode %}disabled{% endif %}>Off</button>
+                <button data-mode-group="aid" data-value="on" {% if read_only_mode %}disabled{% endif %}>On</button>
+            </div>
+            <div class="mode-control">
+                <span>Smart mode:</span>
+                <button data-mode-group="smart" data-value="normal" {% if read_only_mode %}disabled{% endif %}>Normal</button>
+                <button data-mode-group="smart" data-value="away" {% if read_only_mode %}disabled{% endif %}>Away</button>
+            </div>
+            {% if read_only_mode %}
+            <p class="read-only-note">Read-only mode — mode changes are disabled (set READ_ONLY_MODE=false to enable).</p>
+            {% endif %}
+        </section>
+
+        <section id="chart-section" style="display:none;">
+            <h2 id="chart-title">History</h2>
+            <canvas id="chart-canvas" width="880" height="200"></canvas>
+        </section>
+
+        <section id="points">
+            <h2>Points</h2>
+            <input type="search" id="points-filter" placeholder="Filter points...">
+            <table id="points-table">
+                <thead><tr><th>Title</th><th>Value</th><th>Unit</th><th>OK</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+:root {
+    color-scheme: light dark;
+    --ok: #1a7f37;
+    --error: #c1121f;
+    --border: #d0d7de;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    max-width: 960px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.banner {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.banner.ok { background: rgba(26, 127, 55, 0.15); color: var(--ok); }
+.banner.error { background: rgba(193, 18, 31, 0.15); color: var(--error); }
+
+section { margin-top: 2rem; }
+
+.mode-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+button {
+    cursor: pointer;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.read-only-note {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: rgba(127, 127, 127, 0.1); }
+
+#points-filter {
+    padding: 0.4rem 0.6rem;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+canvas { max-width: 100%; }
